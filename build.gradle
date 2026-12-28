@@ -59,3 +59,14 @@ jar {
 }
 
 jar.finalizedBy('reobfJar')
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            groupId = 'com.github.DDapa'
+            artifactId = 'rpg-api'
+            version = project.version
+            from components.java
+        }
+    }
+}
