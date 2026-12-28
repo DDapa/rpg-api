@@ -1,2 +1,7 @@
 jdk:
   - openjdk17
+before_install:
+  - sdk install gradle 7.5.1
+  - sdk use gradle 7.5.1
+install:
+  - gradle --no-daemon clean build publishToMavenLocal
