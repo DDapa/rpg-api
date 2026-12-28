@@ -69,9 +69,8 @@ publishing {
             pom.withXml {
                 // Publish this as a contract-only library. The consuming mod provides Forge.
                 def root = asNode()
-                root.children().removeAll { child ->
-                    child instanceof groovy.util.Node && child.name() == 'dependencies'
-                }
+                def dependencySections = root.get('dependencies')
+                dependencySections.each { section -> root.remove(section) }
             }
         }
     }
