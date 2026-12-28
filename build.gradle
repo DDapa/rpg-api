@@ -67,12 +67,10 @@ publishing {
             // The consuming Forge mod supplies Minecraft/Forge itself.
             // Do not publish Forge as a transitive dependency of the shared API.
             pom.withXml {
-                def dependencyNodes = asNode().dependencies
-                if (dependencyNodes) {
-                    dependencyNodes.dependency.findAll {
-                        it.groupId.text() == 'net.minecraftforge' &&
-                        it.artifactId.text() == 'forge'
-                    }.each { dependencyNodes.remove(it) }
+                // Publish this as a contract-only library. The consuming mod provides Forge.
+                def root = asNode()
+                root.children().removeAll { child ->
+                    child instanceof groovy.util.Node && child.name() == 'dependencies'
                 }
             }
         }
