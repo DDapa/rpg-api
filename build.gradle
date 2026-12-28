@@ -62,15 +62,13 @@ publishing {
             groupId = 'com.github.DDapa'
             artifactId = 'rpg-api'
             version = System.getenv('VERSION') ?: project.version
-            from components.java
-
-            // The consuming Forge mod supplies Minecraft/Forge itself.
-            // Do not publish Forge as a transitive dependency of the shared API.
-            pom.withXml {
-                // Publish this as a contract-only library. The consuming mod provides Forge.
-                def root = asNode()
-                def dependencySections = root.get('dependencies')
-                dependencySections.each { section -> root.remove(section) }
+            // Publish only the API JAR, not the ForgeGradle component metadata.
+            // Every consuming mod provides its own Minecraft/Forge dependency.
+            artifact(tasks.jar)
+            pom {
+                packaging = 'jar'
+                name = 'RPG API'
+                description = 'Shared contracts for the SoulProgress RPG modules'
             }
         }
     }
