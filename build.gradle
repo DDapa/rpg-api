@@ -65,7 +65,7 @@ publishing {
         mavenJava(MavenPublication) {
             groupId = 'com.github.DDapa'
             artifactId = 'rpg-api'
-            version = project.version
+            version = System.getenv('VERSION') ?: project.version
             from components.java
         }
     }
