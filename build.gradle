@@ -27,11 +27,8 @@ minecraft {
                 }
             }
         }
-
         client {}
-        server {
-            args '--nogui'
-        }
+        server { args '--nogui' }
     }
 }
 
@@ -57,7 +54,6 @@ jar {
         ])
     }
 }
-
 jar.finalizedBy('reobfJar')
 
 publishing {
@@ -67,6 +63,18 @@ publishing {
             artifactId = 'rpg-api'
             version = System.getenv('VERSION') ?: project.version
             from components.java
+
+            // The consuming Forge mod supplies Minecraft/Forge itself.
+            // Do not publish Forge as a transitive dependency of the shared API.
+            pom.withXml {
+                def dependencyNodes = asNode().dependencies
+                if (dependencyNodes) {
+                    dependencyNodes.dependency.findAll {
+                        it.groupId.text() == 'net.minecraftforge' &&
+                        it.artifactId.text() == 'forge'
+                    }.each { dependencyNodes.remove(it) }
+                }
+            }
         }
     }
 }
