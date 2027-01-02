@@ -6,13 +6,11 @@ import net.minecraft.server.level.ServerPlayer;
 
 import java.util.Optional;
 
-/**
- * Public server-side character service implemented by rpg-core.
- * Callers pass the authenticated server player; identity always comes from
- * the server-side Minecraft profile, never from client-provided UUID data.
- */
+/** Public server-side character and progression service implemented by rpg-core. */
 public interface RpgApi {
     Optional<CharacterData> getCharacter(ServerPlayer player);
-
     CharacterCreationResult createCharacter(ServerPlayer player, String classId);
+
+    /** Adds RPG experience, never vanilla Minecraft experience. */
+    boolean addExperience(ServerPlayer player, long amount);
 }
