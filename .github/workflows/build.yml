@@ -2,9 +2,9 @@ name: Build RPG API
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "feature/rpg-character-level" ]
   pull_request:
-    branches: [ "main" ]
+    branches: [ "main", "feature/rpg-character-level" ]
   workflow_dispatch:
 
 permissions:
